@@ -33,7 +33,7 @@
 
 /* ── RESET ────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { font-size: 16px; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -797,6 +797,44 @@ main {
   backdrop-filter: blur(2px);
 }
 .mob-overlay.visible { display: block; }
+
+/* ── SPA ROUTING ──────────────────────────────────── */
+.hero, .module { display: none; }
+.hero.active, .module.active { display: block; }
+
+/* ── MODULE PREV/NEXT NAV ─────────────────────────── */
+.module-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+}
+.module-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--ff-body);
+  color: var(--text-2);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.module-nav-btn:hover { color: var(--text); border-color: var(--border-2); }
+.module-nav-btn.next {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.module-nav-btn.next:hover { background: var(--accent-dim); border-color: var(--accent-dim); }
+.module-nav-spacer { flex: 1; }
 
 /* ── ANIMATIONS ───────────────────────────────────── */
 @keyframes fadeUp {
@@ -2323,37 +2361,93 @@ main {
 </main>
 
 <script>
-// ── PROGRESS BAR (scroll) ───────────────────────────
+// ── SPA ROUTING ──────────────────────────────────────
 (function() {
+  var ORDER  = ['intro','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
+  var LABELS = {
+    'intro': 'Introduction',
+    'm1':  '01 — What PMs Actually Do',
+    'm2':  '02 — The PM Vocabulary',
+    'm3':  '03 — Talking to Customers',
+    'm4':  '04 — Writing the PRD',
+    'm5':  '05 — Working with Engineers',
+    'm6':  '06 — Influence Without Authority',
+    'm7':  '07 — Go-to-Market',
+    'm8':  '08 — Analytics & Metrics',
+    'm9':  '09 — Roadmaps & Prioritization',
+    'm10': '10 — Starting Your PM Career'
+  };
   var bar = document.getElementById('progress-bar');
-  window.addEventListener('scroll', function() {
-    var scrolled = document.documentElement.scrollTop;
-    var total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var pct = total > 0 ? scrolled / total : 0;
-    bar.style.transform = 'scaleX(' + pct + ')';
-  }, { passive: true });
-})();
 
-// ── NAV ACTIVE STATE (IntersectionObserver) ─────────
-(function() {
-  var links = document.querySelectorAll('.nav-item a');
-  var currentActive = null;
+  function showPage(id) {
+    if (!id || ORDER.indexOf(id) === -1) id = 'intro';
 
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        var id = entry.target.id;
-        var next = document.querySelector('.nav-item a[data-module="' + id + '"]');
-        if (next && next !== currentActive) {
-          if (currentActive) currentActive.classList.remove('active');
-          next.classList.add('active');
-          currentActive = next;
-        }
-      }
+    // hide all, show target
+    document.querySelectorAll('.hero, .module').forEach(function(s) {
+      s.classList.remove('active');
     });
-  }, { rootMargin: '-20% 0px -70% 0px' });
+    var target = document.getElementById(id);
+    if (target) { target.classList.add('active'); window.scrollTo(0, 0); }
 
-  document.querySelectorAll('section[id]').forEach(function(s) { observer.observe(s); });
+    // update nav active state
+    document.querySelectorAll('.nav-item a').forEach(function(link) {
+      link.classList.toggle('active', link.dataset.module === id);
+    });
+
+    // update top progress bar by module position
+    var idx = ORDER.indexOf(id);
+    if (bar) bar.style.transform = 'scaleX(' + (idx / (ORDER.length - 1)) + ')';
+
+    // sync URL without re-triggering popstate
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  }
+
+  // inject prev/next buttons into every page
+  ORDER.forEach(function(id, idx) {
+    var section = document.getElementById(id);
+    if (!section) return;
+    var prevId = idx > 0 ? ORDER[idx - 1] : null;
+    var nextId = idx < ORDER.length - 1 ? ORDER[idx + 1] : null;
+
+    var row = document.createElement('div');
+    row.className = 'module-nav-row';
+
+    if (prevId) {
+      var prevBtn = document.createElement('button');
+      prevBtn.className = 'module-nav-btn prev';
+      prevBtn.textContent = '← ' + LABELS[prevId];
+      prevBtn.addEventListener('click', function() { showPage(prevId); });
+      row.appendChild(prevBtn);
+    } else {
+      row.appendChild(document.createElement('span')); // spacer
+    }
+
+    if (nextId) {
+      var nextBtn = document.createElement('button');
+      nextBtn.className = 'module-nav-btn next';
+      nextBtn.textContent = LABELS[nextId] + ' →';
+      nextBtn.addEventListener('click', function() { showPage(nextId); });
+      row.appendChild(nextBtn);
+    }
+
+    section.appendChild(row);
+  });
+
+  // nav link clicks
+  document.querySelectorAll('.nav-item a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      showPage(link.dataset.module);
+    });
+  });
+
+  // browser back/forward
+  window.addEventListener('popstate', function() {
+    showPage(location.hash.replace('#', '') || 'intro');
+  });
+
+  // initial load
+  showPage(location.hash.replace('#', '') || 'intro');
 })();
 
 // ── QUIZ LOGIC ──────────────────────────────────────
