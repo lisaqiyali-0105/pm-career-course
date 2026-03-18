@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So You Want to Be a PM — A Career Switcher's Course</title>
+<meta name="description" content="10 modules on breaking into product management, drawn from real PM experience. For MBAs, consultants, finance professionals, and anyone from a non-technical business background who knows they belong here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ───────────────────────────────────────── */
+:root {
+  --bg:        #F7F8FC;
+  --surface:   #EDEEF6;
+  --surface-2: #E3E5F0;
+  --surface-3: #D8DBEA;
+  --border:    #CACFE8;
+  --border-2:  #B5BBD9;
+  --text:      #1A1C2E;
+  --text-2:    #484D72;
+  --text-3:    #8E93B8;
+  --accent:    #3B5BDB;
+  --accent-dim:#2F48B0;
+  --amber:     #9C6F0A;
+  --red:       #C0392B;
+  --green:     #1A7A4A;
+  --sidebar:   268px;
+  --ff-display:'Fraunces', Georgia, serif;
+  --ff-body:   'Instrument Sans', system-ui, sans-serif;
+  --ff-mono:   'JetBrains Mono', monospace;
+}
+
+/* ── RESET ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.022'/%3E%3C/svg%3E");
+}
+
+/* ── SCROLLBAR ────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+
+/* ── SIDEBAR ──────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar);
+  min-height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0;
+  overflow-y: auto;
+  z-index: 100;
+  background: var(--bg);
+}
+.sidebar-brand {
+  padding: 0 28px 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.sidebar-brand .course-label {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+}
+.sidebar-brand h1 {
+  font-family: var(--ff-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  font-style: italic;
+}
+.nav-section-label {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 0 28px;
+  margin-bottom: 8px;
+}
+.nav-list { list-style: none; }
+.nav-item a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 28px;
+  text-decoration: none;
+  color: var(--text-2);
+  font-size: 0.81rem;
+  transition: color 0.2s, background 0.2s;
+  border-left: 2px solid transparent;
+}
+.nav-item a:hover { color: var(--text); background: var(--surface); }
+.nav-item a.active {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: var(--surface);
+}
+.nav-item a .num {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+  min-width: 20px;
+  transition: color 0.2s;
+}
+.nav-item a.active .num { color: var(--accent); }
+.nav-item a .check {
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-item a.completed .check { opacity: 1; }
+.sidebar-footer {
+  margin-top: auto;
+  padding: 24px 28px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+.sidebar-footer p {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  line-height: 1.55;
+}
+
+/* ── MAIN ─────────────────────────────────────────── */
+main {
+  margin-left: var(--sidebar);
+  flex: 1;
+  max-width: 900px;
+  padding: 0 64px 120px;
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  padding: 96px 0 80px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: block;
+}
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; color: var(--text-2); }
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-2);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+.hero-meta { display: flex; gap: 32px; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.hero-meta-item .value { font-size: 0.85rem; color: var(--text-2); }
+
+/* ── PROGRESS BANNER ──────────────────────────────── */
+.progress-banner {
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-label {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.progress-count {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── MODULE SECTIONS ──────────────────────────────── */
+.module {
+  padding: 80px 0 64px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.4s ease both;
+}
+.module-header { margin-bottom: 48px; }
+.module-num {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 16px;
+}
+.module h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.module-tagline {
+  font-size: 1rem;
+  color: var(--text-2);
+  font-style: italic;
+  font-family: var(--ff-display);
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  margin-top: 8px;
+}
+
+/* ── PROSE ────────────────────────────────────────── */
+.prose h3 {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+  margin: 40px 0 12px;
+  letter-spacing: -0.01em;
+}
+.prose p {
+  font-size: 0.95rem;
+  color: var(--text-2);
+  margin-bottom: 16px;
+  max-width: 620px;
+  line-height: 1.75;
+}
+.prose strong { color: var(--text); font-weight: 600; }
+
+/* ── VOCAB CARDS ──────────────────────────────────── */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 32px 0;
+}
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+}
+.vocab-term {
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+}
+.vocab-def {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.vocab-use {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-style: italic;
+  line-height: 1.5;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.vocab-use strong { color: var(--text-2); font-style: normal; }
+
+/* ── PM CALLOUT ───────────────────────────────────── */
+.pm-callout {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 32px 0;
+}
+/* shared base for all block labels */
+.pm-callout-label,
+.insight-label,
+.scenario-label,
+.quiz-section-label {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+.pm-callout-label { color: var(--amber); }
+.pm-callout p {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  max-width: 100%;
+  margin: 0;
+}
+.pm-callout p + p { margin-top: 8px; }
+.pm-callout strong { color: var(--text); }
+
+/* ── INSIGHT CALLOUT ──────────────────────────────── */
+.insight {
+  background: linear-gradient(135deg, rgba(59,91,219,0.07), rgba(59,91,219,0.03));
+  border: 1px solid rgba(59,91,219,0.22);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 32px 0;
+}
+.insight-label { color: var(--accent); }
+.insight p {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  max-width: 100%;
+  margin: 0;
+}
+.insight p + p { margin-top: 8px; }
+.insight strong { color: var(--text); }
+
+/* ── SCENARIO BLOCK ───────────────────────────────── */
+.scenario {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 32px 0;
+}
+.scenario-label {
+  color: var(--text-3);
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.scenario-body { padding: 24px; }
+.scenario-body p {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.scenario-body p:last-child { margin-bottom: 0; }
+.scenario-body strong { color: var(--text); }
+
+/* ── COMPARE BLOCKS ───────────────────────────────── */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 32px 0;
+}
+.compare-col { padding: 24px; }
+.compare-col:first-child { border-right: 1px solid var(--border); }
+.compare-tag {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 14px;
+}
+.compare-tag.bad { color: var(--red); }
+.compare-tag.good { color: var(--green); }
+.compare-col p {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.compare-col p:last-child { margin-bottom: 0; }
+.compare-col strong { color: var(--text); }
+.compare-quote {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+.compare-quote.bad { background: rgba(192,57,43,0.06); border-left: 2px solid var(--red); }
+.compare-quote.good { background: rgba(59,91,219,0.06); border-left: 2px solid var(--accent); }
+
+/* ── LIST STYLES ──────────────────────────────────── */
+.pm-list {
+  list-style: none;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-list li {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+.pm-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+/* ── ROLE MAP ─────────────────────────────────────── */
+.role-map {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 32px 0;
+}
+.role-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.role-card:hover { border-color: var(--accent); }
+.role-card .role-title {
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 6px;
+}
+.role-card .role-desc {
+  font-size: 0.78rem;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+/* ── DIVIDER ──────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+/* ── PRACTITIONER QUOTE ───────────────────────────── */
+.practitioner-quote {
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 32px 0;
+}
+.practitioner-quote-header {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.practitioner-quote-who {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.practitioner-quote-who a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.practitioner-quote-who a:hover { text-decoration: underline; }
+.practitioner-quote-source {
+  margin-left: auto;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.practitioner-quote-body {
+  padding: 22px 24px;
+  background: var(--surface);
+}
+.practitioner-quote-body blockquote {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+.practitioner-quote-body p {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.practitioner-quote-body p:last-child { margin-bottom: 0; }
+.practitioner-quote-body strong { color: var(--text); }
+
+/* ── PRD LINK ─────────────────────────────────────── */
+.prd-link-wrap {
+  margin-top: 12px;
+  font-size: 0.84rem;
+}
+.prd-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+.prd-link:hover { text-decoration: underline; }
+
+/* ── STABILITY TABLE ──────────────────────────────── */
+.stability-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.84rem;
+}
+.stability-table th {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.stability-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.stability-table tr:last-child td { border-bottom: none; }
+.stability-table td:first-child {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.stability-pill {
+  display: inline-block;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.pill-locked { background: rgba(26,122,74,0.1); color: var(--green); }
+.pill-stable { background: rgba(59,91,219,0.1); color: var(--accent); }
+.pill-living { background: rgba(156,111,10,0.1); color: var(--amber); }
+
+/* ── MODULE QUIZ ──────────────────────────────────── */
+.quiz-section {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 2px solid var(--border);
+}
+.quiz-section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.quiz-section-label { color: var(--accent); letter-spacing: 0.14em; }
+.quiz-score-display {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-left: auto;
+}
+.quiz-item {
+  margin-bottom: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.quiz-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.quiz-num {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: block;
+  margin-bottom: 8px;
+}
+.quiz-prompt-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 16px;
+  max-width: 600px;
+  line-height: 1.5;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-option {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text-2);
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.quiz-option:hover:not(.answered) { background: var(--surface-2); border-color: var(--border-2); }
+.quiz-option .opt-letter {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+  min-width: 16px;
+  padding-top: 1px;
+  transition: color 0.15s;
+}
+.quiz-option.correct-answer {
+  background: rgba(26,122,74,0.06);
+  border-color: var(--green);
+  color: var(--text);
+}
+.quiz-option.correct-answer .opt-letter { color: var(--green); }
+.quiz-option.wrong-answer {
+  background: rgba(192,57,43,0.05);
+  border-color: var(--red);
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(192,57,43,0.4);
+}
+.quiz-option.answered { cursor: default; }
+.quiz-reveal {
+  display: none;
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.quiz-reveal.show { display: block; }
+.quiz-reveal-verdict {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.v-correct { color: var(--green); }
+.v-wrong   { color: var(--red); }
+.quiz-reveal p {
+  font-size: 0.84rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 100%;
+}
+.quiz-reveal strong { color: var(--text); }
+
+/* ── COMPLETE BUTTON ──────────────────────────────── */
+.module-complete-btn {
+  margin-top: 32px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 24px;
+  font-family: var(--ff-body);
+  font-size: 0.82rem;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.module-complete-btn:hover { border-color: var(--accent); color: var(--accent); }
+.module-complete-btn.done {
+  background: rgba(59,91,219,0.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── PROGRESS BAR (top) ───────────────────────────── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: var(--sidebar); right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s;
+  z-index: 200;
+}
+
+/* ── MOBILE NAV ───────────────────────────────────── */
+.mob-nav-btn {
+  display: none;
+  position: fixed;
+  top: 14px; right: 16px;
+  z-index: 300;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 40px; height: 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.mob-nav-btn span {
+  display: block;
+  width: 18px; height: 1.5px;
+  background: var(--text);
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+.mob-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,28,46,0.4);
+  z-index: 150;
+  backdrop-filter: blur(2px);
+}
+.mob-overlay.visible { display: block; }
+
+/* ── ANIMATIONS ───────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 900px) {
+  :root { --sidebar: 0px; }
+  .mob-nav-btn { display: flex; }
+  .sidebar {
+    left: -268px;
+    transition: left 0.25s ease;
+    width: 268px;
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+  main { padding: 48px 24px 80px; }
+  #progress-bar { left: 0; }
+  .vocab-grid, .compare, .role-map { grid-template-columns: 1fr; }
+  .compare-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <span class="course-label">PM Career Course</span>
+    <h1>So You Want<br>to Be a PM</h1>
+  </div>
+
+  <p class="nav-section-label">Modules</p>
+  <ul class="nav-list" id="nav-list">
+    <li class="nav-item"><a href="#intro" class="active" data-module="intro"><span class="num">00</span> Introduction<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m1" data-module="m1"><span class="num">01</span> What PMs Actually Do<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m2" data-module="m2"><span class="num">02</span> The PM Vocabulary<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m3" data-module="m3"><span class="num">03</span> Talking to Customers<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m4" data-module="m4"><span class="num">04</span> Writing the PRD<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m5" data-module="m5"><span class="num">05</span> Working with Engineers<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m6" data-module="m6"><span class="num">06</span> Influence Without Authority<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m7" data-module="m7"><span class="num">07</span> Go-to-Market<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m8" data-module="m8"><span class="num">08</span> Analytics & Metrics<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m9" data-module="m9"><span class="num">09</span> Roadmaps & Prioritization<span class="check">✓</span></a></li>
+    <li class="nav-item"><a href="#m10" data-module="m10"><span class="num">10</span> Starting Your PM Career<span class="check">✓</span></a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <p>Built by Lisa Qiya Li.<br>HBS '23 · PM at AlphaSense.<br>For the career switchers who know they belong here.</p>
+  </div>
+</nav>
+
+<button class="mob-nav-btn" id="mob-nav-btn" aria-label="Open navigation">
+  <span></span><span></span><span></span>
+</button>
+<div class="mob-overlay" id="mob-overlay"></div>
+
+<!-- MAIN -->
+<main>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section class="hero" id="intro">
+  <span class="hero-eyebrow">Lisa Qiya Li · 2026</span>
+  <h1>So You Want<br>to Be a <em>PM</em></h1>
+  <p class="hero-desc">
+    Ten modules on breaking into product management — drawn from real PM work,
+    not job descriptions. For MBAs, consultants, finance professionals, and anyone
+    coming from a non-technical business background who already has most of what
+    this job takes, and just needs a map.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Modules</span>
+      <span class="value">10</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Audience</span>
+      <span class="value">Career Switchers</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Approach</span>
+      <span class="value">Real PM, Not Textbook</span>
+    </div>
+  </div>
+  <div class="progress-banner">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-count" id="progress-count">0 / 10 complete</span>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 01: WHAT PMs ACTUALLY DO
+══════════════════════════════════════════════════ -->
+<section class="module" id="m1">
+  <div class="module-header">
+    <span class="module-num">Module 01 — The Foundation</span>
+    <h2>What PMs Actually Do</h2>
+    <p class="module-tagline">"The PM's job is figuring out what's worth building — then making sure the whole team knows why."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      The most common misconception about product management is the org chart version of the job:
+      the PM sits at the top of a pyramid, engineers below, and the PM's job is to hand down feature
+      requirements. That's not the job. That's a recipe for bad products and resentful engineers.
+    </p>
+    <p>
+      The real job is three things: <strong>figure out the right problem to solve, align everyone on
+      why it matters, and make sure the solution actually ships</strong>. You are the person who holds
+      the thread between customer pain, business logic, and technical reality — because nobody else
+      has all three in their head at once.
+    </p>
+
+    <h3>The Three Real Responsibilities</h3>
+    <p>
+      On any given week, a PM is doing one of three things: discovery (learning what problems are real),
+      delivery (getting a solution from spec to shipped), or alignment (making sure every stakeholder
+      agrees on what you're building and why). Most PM job descriptions emphasize delivery. The best
+      PMs spend 40% of their time on discovery.
+    </p>
+    <p>
+      Discovery is how you avoid building the wrong thing with perfect execution.
+      Delivery is how you don't let good ideas die in meetings.
+      Alignment is how you don't get surprised two weeks before launch.
+    </p>
+  </div>
+
+  <div class="role-map">
+    <div class="role-card">
+      <span class="role-title">Engineering</span>
+      <p class="role-desc">Your most important partner. Translating between customer needs and technical reality is your core job. Respect their expertise on how — own the why.</p>
+    </div>
+    <div class="role-card">
+      <span class="role-title">Design</span>
+      <p class="role-desc">Not "making it pretty." Designers think about how people understand and interact with your product. A good PM defers to them on UX decisions.</p>
+    </div>
+    <div class="role-card">
+      <span class="role-title">PMM</span>
+      <p class="role-desc">Product Marketing Manager — your partner for how the feature gets positioned, launched, and explained to customers and sales.</p>
+    </div>
+    <div class="role-card">
+      <span class="role-title">Sales & CS</span>
+      <p class="role-desc">They hear customer feedback constantly. Mine them for insights. Also: they'll be affected by every launch. Keep them informed early.</p>
+    </div>
+    <div class="role-card">
+      <span class="role-title">Executives</span>
+      <p class="role-desc">They set strategy and break ties. Your job is to make decisions at your level so they don't have to make decisions at yours. Escalate rarely, but well.</p>
+    </div>
+    <div class="role-card">
+      <span class="role-title">Data / Analytics</span>
+      <p class="role-desc">They help you understand what's actually happening vs. what you think is happening. Define success metrics together before you build.</p>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ The myth</span>
+      <div class="compare-quote bad">"The PM is the CEO of the product."</div>
+      <p>This framing makes PMs arrogant and makes engineers miserable. CEOs have authority. PMs have responsibility without authority — which is completely different.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ The reality</span>
+      <div class="compare-quote good">"The PM is the translator, the connector, the person who makes sure everyone's building toward the same goal."</div>
+      <p>You succeed when the product is great — not when you were right. The credit goes to the team. The accountability lands on you.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">Why This Is Good News for Career Switchers</span>
+    <p>If you've worked in consulting, law, finance, or operations — you already know how to synthesize information, talk to stakeholders, and communicate across expertise gaps. That's the job. The PM-specific knowledge (how to write a PRD, how to read a sprint board, how to talk to engineers) is learnable in months. The judgment you've built over years is not.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m1">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m1">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">A PM's primary job is best described as:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Writing detailed specs that engineers execute exactly as written</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Figuring out the right problem to solve, aligning the team on why it matters, and making sure it ships</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Acting as the CEO of the product, with final authority on all decisions</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Managing the engineering team's day-to-day velocity</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>The PM job is <strong>discovery + delivery + alignment</strong>. You have responsibility without authority — which means your leverage is clarity, context, and trust, not directives.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="C">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">Which function is MOST valuable for a PM to mine for unfiltered customer feedback?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Marketing — they know what messaging resonates</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Finance — they track customer revenue patterns</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Sales & Customer Success — they hear customer pain daily and often have the most direct signal</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Executive team — they have the highest-level view of customer needs</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Sales and CS are your front-line intelligence. They hear customer objections, frustrations, and requests constantly. <strong>Build relationships here early.</strong> They'll tell you what the data won't.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m1">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 02: THE PM VOCABULARY
+══════════════════════════════════════════════════ -->
+<section class="module" id="m2">
+  <div class="module-header">
+    <span class="module-num">Module 02 — The Language</span>
+    <h2>The PM Vocabulary</h2>
+    <p class="module-tagline">"Knowing the terms is the minimum. Using them in context is the signal."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Every field has a vocabulary. PM vocabulary isn't jargon for its own sake — it's shorthand
+      that makes cross-functional communication faster. When you say "LOE" instead of "how hard is
+      this to build," you're signaling fluency. When you say "north star metric" instead of "the main
+      thing we're tracking," you're anchoring a conversation differently.
+    </p>
+    <p>
+      These aren't terms to memorize from a glossary. Below, each one is shown in the kind of
+      sentence a PM would actually say — because that's how you learn them.
+    </p>
+  </div>
+
+  <div class="vocab-grid">
+    <div class="vocab-card">
+      <span class="vocab-term">LOE — Level of Effort</span>
+      <p class="vocab-def">A rough estimate of how complex something is to build. Usually Small / Medium / Large, or in story points. Not a commitment — an input to prioritization.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Before we commit to this, can we get an LOE from engineering? I want to know if this is a 2-week build or a 2-month one."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">PRD — Product Requirements Doc</span>
+      <p class="vocab-def">The document that explains what you're building, why, and what success looks like. Not a technical spec — a business document with enough context for engineers to ask the right questions.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "I'll have the PRD ready by Thursday — I want to share it before sprint planning so engineers can flag questions early."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">EAP — Early Access Program</span>
+      <p class="vocab-def">A controlled rollout where select customers get access to a feature before general availability. Used to gather feedback and testimonials before wide launch.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "I want to run an EAP with 3-5 enterprise accounts before we GA this — we need real testimonials and the sales team needs reference customers."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Pilot</span>
+      <p class="vocab-def">Similar to EAP — a limited rollout to test feasibility and gather signal. Often used internally ("internal pilot") before external release.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Let's run a pilot with one segment before we scale. If it doesn't work with them, it won't work at all."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">North Star Metric</span>
+      <p class="vocab-def">The single metric that best captures the value your product delivers to customers. Everything else is an input to or indicator of this number.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Are we optimizing for the right thing here? This feature improves activation, but our north star is weekly active engagement — does this move that?"</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Critical Path</span>
+      <p class="vocab-def">The sequence of tasks where any delay directly delays the launch. If something is on the critical path, it's the bottleneck. Everything else is not.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "The API integration is on the critical path — if that slips, the whole launch slips. The UI changes are not; we have flexibility there."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Descoping</span>
+      <p class="vocab-def">The deliberate decision to cut features from a release to protect the timeline or quality. Not a failure — a prioritization decision. The best PMs descope ruthlessly and early.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "I think we need to descope the bulk export feature from V1. We can ship without it and get to market 3 weeks sooner. The core use case still works."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Go-to-Market (GTM)</span>
+      <p class="vocab-def">The plan for how a product or feature reaches customers — including positioning, pricing, enablement, and launch sequencing. PMs own this in collaboration with PMM.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "We haven't aligned on the GTM yet — do we do a quiet launch or a full announcement? That changes what sales enablement we need."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Instrumentation</span>
+      <p class="vocab-def">The tracking built into a feature so you can measure how it's used. Click events, success indicators, error rates. PMs define what needs to be tracked; engineers build it.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "We can't know if this worked if we don't instrument it properly — can we spec out the events we need tracked before engineering finalizes the build?"</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Discovery</span>
+      <p class="vocab-def">The research phase where you identify and validate real customer problems before building solutions. User interviews, data analysis, competitive research. The antidote to building the wrong thing.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Before we move this to the roadmap, I want to do a quick discovery sprint — 5 customer interviews to validate the pain is real and widespread."</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The Real Test</span>
+    <p>Don't just know what these terms mean. Know when to use them and when NOT to use them. Dropping "north star metric" in a conversation where it doesn't add clarity is noise. The goal is precision, not vocabulary performance.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m2">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m2">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">Engineering tells you the new feature will take 8 weeks. Your launch is in 6 weeks. You should say:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>"We need to move faster — can you work weekends?"</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>"Let's look at what we can descope to get this to a 6-week LOE. What's on the critical path?"</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>"I'll escalate to get more engineers assigned to this."</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>"Let me update the PRD to remove some features without talking to engineering first."</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p><strong>Descoping and critical path analysis</strong> are your two tools here. You identify what's essential (critical path), what's flexible, and make a conscious tradeoff. Adding engineers mid-sprint rarely speeds things up — it usually slows them down.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="D">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">You're launching a major new feature. When should instrumentation be defined?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>After the feature ships — you can add tracking once you see how people use it</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>In the week before launch, as part of QA</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Engineering will handle it — that's a technical decision</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Before engineering finalizes the build — so tracking is built in, not bolted on</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Retrofitting instrumentation is painful and often impossible without a re-release. <strong>Define your success metrics and required tracking events in the PRD</strong>, before engineering builds. If you can't measure it, you can't learn from it.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m2">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 03: TALKING TO CUSTOMERS
+══════════════════════════════════════════════════ -->
+<section class="module" id="m3">
+  <div class="module-header">
+    <span class="module-num">Module 03 — Discovery</span>
+    <h2>Talking to Customers</h2>
+    <p class="module-tagline">"Customers will tell you the symptom. Your job is to find the disease."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Most product teams skip discovery. They have a backlog, they have stakeholder requests,
+      they have intuitions from years in the space. What they don't have is direct customer signal
+      on whether the problem they're solving is actually the problem customers have.
+    </p>
+    <p>
+      The discipline of customer discovery is simple in theory and hard in practice:
+      <strong>talk to real users before you design the solution</strong>. The goal is not to validate
+      your idea — it's to understand the problem deeply enough that the right solution becomes obvious.
+    </p>
+
+    <h3>Symptoms vs. Root Causes</h3>
+    <p>
+      Customers are excellent at describing symptoms. They're bad at diagnosing causes.
+      If a customer says "we need a better export function," that's a symptom.
+      The root cause might be that their team can't report on data in the format their executives want.
+      Or that the data takes too long to get out. Or that the export exists but nobody knows how to use it.
+    </p>
+    <p>
+      Each of those root causes leads to a completely different solution. The export function might not
+      need to be better at all — it might need to be discoverable. Your job is to keep asking "why"
+      until you hit the real problem.
+    </p>
+
+    <h3>The Interview Structure</h3>
+    <p>
+      A good discovery interview has three phases. First: context-setting (who are you, how do you use
+      the product today, what does your workflow look like). Second: problem exploration (when did you
+      last experience this pain, walk me through exactly what happened). Third: impact assessment
+      (how often does this come up, what do you do instead, what would it mean if it were solved).
+    </p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ Leading question</span>
+      <div class="compare-quote bad">"Would you use a feature that let you bulk-export reports to Excel?"</div>
+      <p>This tells customers your solution. Most people will say yes to a feature, especially in a conversation with someone from the product team who clearly wants them to say yes.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ Discovery question</span>
+      <div class="compare-quote good">"Tell me about the last time you needed to share data from the product with someone outside your team. What happened?"</div>
+      <p>This surfaces the real behavior, the real friction, and the real context — without contaminating the answer with your assumptions.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Translation Work</span>
+    <p>Once you've done 5-8 interviews, you're looking for patterns: <strong>what pain appears in multiple conversations, in similar contexts, with similar impact?</strong> That's a real problem worth solving. A single customer asking for something is a data point. Five customers describing the same friction in their own words is a finding. That's what goes into your PRD as the "why."</p>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The 5-Interview Rule</span>
+    <p>You don't need 50 interviews to learn something actionable. Five good discovery interviews will surface the major themes. Do 5, synthesize, then decide if you need more. Most product teams who never talk to customers are waiting for the perfect research plan when 5 Zoom calls with existing users would tell them 80% of what they need.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="prose">
+    <h3>Prototype Feedback Sessions</h3>
+    <p>
+      Discovery interviews surface problems. Prototype feedback sessions surface <strong>whether your solution actually solves them</strong>. These are different conversations with different goals — and most PMs conflate the two, which muddies both.
+    </p>
+    <p>
+      In a prototype session, you've already built something. Your job is to observe how a real user encounters it for the first time — without coaching them, rescuing them, or defending your design choices. The most valuable thing a user can do in this session is get confused.
+    </p>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The 60-Second Opener</span>
+    <p>Start every session with the same four beats — in order. This removes pressure, sets expectations, and gets you to real feedback faster:</p>
+    <ul class="pm-list" style="margin-top: 12px;">
+      <li><strong>Why you're here</strong> — one sentence on what you're testing</li>
+      <li><strong>What you need</strong> — honest first reactions, not politeness</li>
+      <li><strong>What this isn't</strong> — not a test of them, no right or wrong answers</li>
+      <li><strong>How it works</strong> — they'll think out loud while you listen</li>
+    </ul>
+    <p style="margin-top: 14px; font-style: italic; color: var(--text-3);">"Thanks for your time. We're working on [feature] and want to see how it lands with someone who hasn't seen it before — your first instincts are exactly what we're after. This isn't a test. If something's confusing, that's the most useful thing you can tell us. I'll ask you to look at a prototype and think out loud as you go. I'll mostly listen."</p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ Leading the witness</span>
+      <div class="compare-quote bad">"Does this button feel intuitive to you?"</div>
+      <p>You've told them what to evaluate and implied a right answer. Most people will say yes to avoid seeming difficult — and you've learned nothing.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ Opens the conversation</span>
+      <div class="compare-quote good">"Walk me through what you're seeing here."</div>
+      <p>Neutral, open-ended, impossible to answer with yes or no. Whatever they say next is signal you didn't have before.</p>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ Rescuing them</span>
+      <div class="compare-quote bad">"You'd want to click the blue button — it's in the top right."</div>
+      <p>The confusion was the data. You just deleted it. Every time you rescue a user, you lose a finding.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ Staying curious</span>
+      <div class="compare-quote good">"What would you expect to happen if you tapped that?"</div>
+      <p>Let them stay stuck a beat longer. Their mental model — not your UI — is what you're there to study.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">Concision Is Confidence</span>
+    <p>The instinct to over-explain before asking something of a participant usually comes from wanting them to feel safe. But rambling openers signal insecurity — and make the session feel ambiguous before it starts. <strong>A crisp 60-second framing builds more trust than a meandering 3-minute preamble</strong>, because it tells the user you know exactly what you're doing and exactly what you need from them.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m3">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m3">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="C">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">A customer says: "We need a mobile app." The best PM response is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Add "mobile app" to the roadmap — the customer has spoken</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Explain why a mobile app isn't in the current plan and offer a workaround</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Ask: "Tell me about the last time you tried to use our product on mobile — what were you trying to do?"</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Pass the feedback to engineering and let them assess feasibility</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>"Mobile app" is a solution, not a problem. The underlying need might be: notifications on the go, quick data lookup, a workflow that happens away from a desk. <strong>Understanding the use case tells you whether a mobile app is the right solution</strong> — or whether a responsive web view or push notifications would solve the same problem in 1/10th the time.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="A">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">You've done 6 customer interviews. 5 of them mentioned the same friction in different words. This is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>A validated finding — strong enough signal to build toward</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Anecdotal — you need at least 20 interviews before acting</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Confirmation bias — your questions probably led them there</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>An edge case — those 5 customers might not represent the whole market</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>5 out of 6 unprompted mentions of the same friction pattern is strong signal. You don't need statistical significance — you're doing qualitative discovery. <strong>Validate with data if you can, but don't wait for perfect data before acknowledging what customers are clearly telling you.</strong></p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m3">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 04: WRITING THE PRD
+══════════════════════════════════════════════════ -->
+<section class="module" id="m4">
+  <div class="module-header">
+    <span class="module-num">Module 04 — The Document</span>
+    <h2>Writing the PRD</h2>
+    <p class="module-tagline">"A PRD is a contract between the business and the team — written in plain English, not engineer-to-engineer shorthand."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      A Product Requirements Document is the primary artifact of PM work. Not the most important work —
+      but the document that captures the result of the most important work: the problem definition,
+      the business case, and the initial solution approach.
+    </p>
+    <p>
+      New PMs often make it too technical. The PRD is not a technical specification. It's a
+      <strong>business document with enough context for engineers to understand why they're building
+      something and ask smart questions about how</strong>. Engineers write the technical spec.
+      Your job is to give them the problem with enough fidelity that they can.
+    </p>
+
+    <h3>The Three Core Questions</h3>
+    <p>Every PRD needs to answer three questions clearly:</p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">PRD Structure — The Three Questions</div>
+    <div class="scenario-body">
+      <p><strong>1. What are we solving?</strong><br>
+      A precise problem statement. Not "users want better reporting" — "Users who manage teams of 5+ can't share filtered views with their executives without first exporting to Excel, losing live data in the process. 68% of enterprise CS escalations in Q3 were about this."</p>
+      <p><strong>2. Why does it matter?</strong><br>
+      The business case. Revenue impact, retention risk, strategic alignment, competitive context. Why is this the right problem to solve now versus the 30 other things on the backlog?</p>
+      <p><strong>3. What are our initial thoughts?</strong><br>
+      Not a final design — a starting point for the team conversation. Enough to orient engineers, give designers context, and generate the right questions. This section often changes. That's fine.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>How Engineers Actually Use It</h3>
+    <p>
+      Engineers don't read the PRD to follow instructions. They read it to understand the goal — so
+      they can make the dozens of small technical decisions that you'll never know to specify.
+      If your PRD is vague about the problem, engineers fill the gaps with their own assumptions,
+      and you get a technically correct product that solves the wrong thing.
+    </p>
+    <p>
+      The questions engineers will ask after reading a good PRD: "Is this the only way to solve this,
+      or are we open to alternatives?" "What happens when X edge case occurs?" "Does this need to work
+      for all user types or just this segment?" These are good questions. They mean the PRD did its job.
+    </p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ Weak problem statement</span>
+      <div class="compare-quote bad">"Users need better ways to share data with their team."</div>
+      <p>This tells engineers almost nothing useful. What users? What data? What's wrong with the current sharing? What would "better" look like? Every assumption here is left to the engineer.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ Strong problem statement</span>
+      <div class="compare-quote good">"Enterprise users managing analyst teams need to share live dashboard views with executives who don't have product accounts. Currently they screenshot or export to Excel, losing live data. This is the #1 CS escalation for accounts over $50K ARR."</div>
+      <p>Context, affected user segment, current behavior, business impact. Now engineers can build toward the actual problem — not their interpretation of it.</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The Length Trap</span>
+    <p>A long PRD is not a better PRD. The best PRDs are short, precise, and complete — meaning they answer the three core questions without padding. If you can't explain the problem clearly in two paragraphs, you don't understand it well enough yet. Go do more discovery.</p>
+  </div>
+
+  <div class="prose">
+    <h3>How Linear Does It — A Real Framework</h3>
+    <p>
+      Nan Yu, Head of Product at Linear, shared their PRD approach publicly. It's one of the best
+      concise frameworks out there — and it maps almost exactly onto what great PMs do intuitively.
+    </p>
+  </div>
+
+  <div class="practitioner-quote">
+    <div class="practitioner-quote-header">
+      <span class="practitioner-quote-who"><a href="https://x.com/nanyud" target="_blank" rel="noopener">Nan Yu</a> — Head of Product, Linear</span>
+      <span class="practitioner-quote-source">from X / real PRD linked below</span>
+    </div>
+    <div class="practitioner-quote-body">
+      <blockquote>
+        "Start with the highest level and get more granular. Start with the widest audience, and get narrower.
+        Start with the stuff that's least likely to change, end with the stuff that's more likely to change
+        as you discover and build."
+      </blockquote>
+      <p>This isn't just a structural tip — it's a philosophy. The ordering tells you what's load-bearing in
+      your PRD and what's scaffolding. Linear uses 3 sections:</p>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Linear's PRD Structure — Context / Usage Scenarios / Milestones</div>
+    <div class="scenario-body">
+      <table class="stability-table">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>What it answers</th>
+            <th>Stability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Context</td>
+            <td>What's the marketing statement for this feature? Why are we building it now? Why do we deserve to win with this feature? <em>This is the fundamental motivation — if it changes, question the whole project.</em></td>
+            <td><span class="stability-pill pill-locked">Locked</span></td>
+          </tr>
+          <tr>
+            <td>Usage Scenarios</td>
+            <td>Real-life narratives anchored to actual users at actual moments. Not "a user might want to..." — <strong>"When Karri was doing the original scoping for his company Linear in May 2019, he visited startups in San Francisco. He uses [feature X] to track requirements as he learns about them..."</strong> Specific person, specific moment, actually happened.</td>
+            <td><span class="stability-pill pill-stable">Stable</span></td>
+          </tr>
+          <tr>
+            <td>Milestones</td>
+            <td>The checkpoints and incremental releases the team should build, and in what order. What to de-risk up front, what to leave to the end. This is the living part — it changes constantly as you build and discover.</td>
+            <td><span class="stability-pill pill-living">Living</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Usage Scenario Technique</span>
+    <p>Most requirements documents say "users want to..." or "the system should allow..." Linear's format
+    requires specificity: <strong>a real user, a real moment, something that actually happened.</strong>
+    This forces you to be honest about whether you actually understand how people use your product —
+    or whether you're writing plausible-sounding fiction. If you can't name a real user and a real situation,
+    go back and do discovery first.</p>
+    <p class="prd-link-wrap">
+      <a href="https://docs.google.com/document/d/1ctEQ7Bc76J5cWqQCnNszfdQ9cDTNT6ELjcR9Bk74o1A/edit" target="_blank" rel="noopener" class="prd-link">→ Read the actual Linear PRD (Priority Micro-Adjust)</a>
+    </p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m4">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m4">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">An engineer reads your PRD and has no questions. This is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>A good sign — your PRD was perfectly clear and complete</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>A warning sign — either the PRD was too prescriptive, or they didn't read it carefully</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Expected — engineers don't usually engage with PRDs before building</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Irrelevant — engineers will ask questions during implementation anyway</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Good engineers should have questions — that's how you know they're thinking critically about the build. <strong>No questions often means the PRD was a list of solutions with no room for engineering judgment</strong>, or the problem wasn't understood. Encourage questions. Surface them before sprint planning, not during implementation.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="A">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">The "initial thoughts" section of a PRD changes significantly after engineering review. This means:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>The PRD worked as intended — it generated the right team conversation and you refined together</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>The PRD was poorly written — it should have anticipated engineering feedback</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Engineering is overstepping — the PM owns the solution direction</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>You need to do more discovery before writing the PRD next time</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>The PRD's "initial thoughts" is a <strong>starting point, not a blueprint</strong>. It's supposed to evolve through collaboration with engineering and design. A PRD that comes out of engineering review unchanged either had perfect initial intuition (rare) or engineering didn't engage with it (problem).</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m4">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 05: WORKING WITH ENGINEERS
+══════════════════════════════════════════════════ -->
+<section class="module" id="m5">
+  <div class="module-header">
+    <span class="module-num">Module 05 — The Most Practical Module</span>
+    <h2>Working with Engineers</h2>
+    <p class="module-tagline">"The goal is understanding enough to ask the right questions — the code itself is someone else's job."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      The PM-engineering relationship is the most important relationship in product. Get it right and
+      you ship great things. Get it wrong and you get slow teams, missed deadlines, and features
+      that technically work but solve nothing.
+    </p>
+    <p>
+      The single most important thing to understand: <strong>engineers are not executors of PM decisions.
+      They are partners in solving problems.</strong> The moment you treat the engineering team as a
+      factory that takes your specs and outputs features, you've broken the relationship — and lost
+      the benefit of their domain expertise.
+    </p>
+
+    <h3>Backend vs. Frontend: A Rough Intuition</h3>
+    <p>
+      You don't need to know how to build either, but knowing the difference helps you understand
+      where the complexity lives. <strong>Frontend</strong> is what users see and interact with:
+      buttons, layouts, forms, animations. It's often faster to build than it looks. <strong>Backend</strong>
+      is the data layer: APIs, databases, business logic, integrations. It's often slower to build
+      than it looks — especially when it touches existing systems or requires new data structures.
+    </p>
+    <p>
+      When an engineer says a "simple" UI change will take 3 weeks, it's usually because the data
+      model underneath doesn't support it yet. The frontend is easy; the backend change is expensive.
+      Knowing this helps you ask better questions.
+    </p>
+
+    <h3>LOE Estimates and What They're Not</h3>
+    <p>
+      An LOE estimate is a rough directional input, not a commitment. When you ask for an LOE,
+      you're asking: "Is this a 1-week thing or a 3-month thing?" That's enough to prioritize.
+      Holding engineers to LOE estimates as deadlines is how you break trust and get padded estimates
+      in the future.
+    </p>
+
+    <h3>How to Push Back Without Losing Credibility</h3>
+    <p>
+      Sometimes an LOE comes back higher than expected and you genuinely need it smaller.
+      The right move is not to challenge the estimate — it's to ask about the drivers.
+    </p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Real PM Language — Pushing Back on LOE</div>
+    <div class="scenario-body">
+      <p>Instead of: <em>"Can you do it in 2 weeks instead of 6?"</em></p>
+      <p>Try: <strong>"Help me understand what's driving the 6-week estimate. Is it the data migration, the API work, or something else? I'm wondering if there's a smaller version of this that would get us 80% of the value — what would we cut to get this to 2 weeks?"</strong></p>
+      <p>This does three things: it shows you respect the estimate, it asks engineers to help solve the problem rather than just push back, and it opens a real conversation about tradeoffs instead of a negotiation over a number.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Asking Smart Questions Without Losing Credibility</h3>
+    <p>
+      The fear most new PMs have: "If I ask a basic question, engineers will think I don't know what
+      I'm doing." The reality: engineers respect PMs who ask clarifying questions more than PMs who
+      pretend to understand and then make bad decisions.
+    </p>
+    <p>
+      The one question you can always ask: <strong>"Help me understand the tradeoff here."</strong>
+      This works in any technical conversation. It shows you know there's a tradeoff, invites the
+      engineer to explain their reasoning, and gives you the information you need without pretending
+      to have expertise you don't have.
+    </p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Partner Frame</span>
+    <p>Think of your engineering lead the way a good client thinks about their lawyer. <strong>You bring the business problem. They bring the technical expertise. The solution is built together.</strong> You don't tell a lawyer how to write the contract — you tell them what outcome you need and let them figure out the legal path. Same model. The PM owns the what and why. Engineering owns the how.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Do Your Homework Before You Ask</h3>
+    <p>
+      Most new PMs ask too many questions they could have answered themselves. And engineers notice.
+      When you ask something you could have Googled — or that's already in the docs — it signals one
+      thing: you haven't prepared. That erodes credibility faster than any technical mistake you could
+      make in the room.
+    </p>
+    <p>
+      The fix isn't to ask fewer questions. It's to earn your questions first. Spend 10–15 minutes
+      researching before any technical conversation. Get yourself to 70% understanding. Then bring
+      that understanding to the engineer and ask them to fill in the remaining 30%.
+    </p>
+    <p>
+      The frame that works: <strong>"Here's what I understand — [your understanding]. I think I might
+      be missing something around [specific gap]. Can you help me fill that in?"</strong>
+    </p>
+    <p>
+      This works because you signal you've done work, you give the engineer a precise target instead
+      of an open-ended question, and it feels collaborative rather than transactional. Engineers
+      genuinely want to help PMs who show up prepared. What turns them off is feeling like a human
+      search engine for someone who hasn't tried.
+    </p>
+  </div>
+
+  <div class="demo-wrap">
+    <div class="demo-label">The difference in practice</div>
+    <div class="demo-compare">
+      <div>
+        <span class="demo-tag tag-bad">✗ Unprepared — signals you didn't try</span>
+        <div class="compare-quote bad" style="font-size:0.88rem; color:var(--text-2); line-height:1.6; font-style:italic; padding:16px; background:var(--surface); border-radius:6px; margin-top:12px;">
+          "Hey, can you explain how the authentication system works?"
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-3); margin-top:10px;">Open-ended. No homework done. Puts the entire burden on the engineer to figure out what you actually need.</p>
+      </div>
+      <div>
+        <span class="demo-tag tag-good">✓ Prepared — signals you've thought about it</span>
+        <div class="compare-quote good" style="font-size:0.88rem; color:var(--text-2); line-height:1.6; font-style:italic; padding:16px; background:var(--surface); border-radius:6px; margin-top:12px;">
+          "I know we use OAuth for login and tokens refresh on the frontend. What I'm not sure about is what happens when a token expires mid-session — does the user get kicked out, or is it handled automatically?"
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-3); margin-top:10px;">Takes 10 minutes to prep. Shows technical awareness. Gives the engineer exactly what to answer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Question That Always Works</span>
+    <p>When you genuinely don't know enough to frame your gap precisely, there's a fallback that lands well in any technical conversation: <strong>"This is what I know so far — [your understanding]. I think I might be missing something. Can you help me fill in the gap?"</strong> It's honest, it's specific about what you do know, and it invites the engineer in rather than putting them on the spot.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Your Filter Is the Customer, Not the System</h3>
+    <p>
+      Engineers are good at their jobs — which means they can go very, very deep. Mid-meeting, you
+      might find yourself 10 minutes into a conversation about retry logic, database sharding, or a
+      quirk in how a microservice handles a specific edge case. And here's the honest truth: you
+      probably can't fully follow it (the systems are genuinely complex), and that's okay.
+    </p>
+    <p>
+      What matters is the filter you apply. Every time an engineer goes deep on a technical detail,
+      ask yourself one question: <strong>does this change what the customer sees or experiences?</strong>
+      Does it affect a feature they use? Does it shift the timeline for something that matters to users?
+    </p>
+    <p>
+      If yes — you need to understand enough to make a decision. Ask them to translate:
+      <strong>"What does this mean for what the customer actually sees?"</strong>
+    </p>
+    <p>
+      If the answer is no — stay curious, but don't get stuck. You don't need to understand every
+      architectural decision to be a good PM. The engineers who own that code do. Your job is to keep
+      the customer in frame while they work through the technical details.
+    </p>
+    <p>
+      The best PMs have a very specific skill here: they know what moves the needle, and they don't
+      get blocked by the rest. They can sit in a deeply technical meeting, let the detailed discussion
+      happen around them, and still make the right product call at the end — because they've been
+      asking the right question throughout: <em>how does this land for the customer?</em>
+    </p>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">When to Ask for the Translation</span>
+    <p>Any time a technical conversation goes more than a few minutes without connecting back to user impact, it's fair to pause and ask: <strong>"Can we step back for a second — what does this mean for what the user actually experiences?"</strong> This isn't slowing the conversation down. It's keeping the product perspective in the room. Engineers often appreciate it — they're deep in the how, and sometimes genuinely forget to connect it back to the why.</p>
+  </div>
+
+  <div class="prose">
+    <h3>When Engineering Asks to Descope: Play Detective</h3>
+    <p>
+      Here's something you learn through doing, not reading: when an engineer comes to you mid-sprint
+      and says "we're behind, can we cut X?" — your instinct might be to say yes and move on. That's
+      the wrong move. And it's a mistake most new PMs make at least once.
+    </p>
+    <p>
+      The request to descope sounds like a technical decision. It isn't. It's a product decision with
+      customer implications that the engineer may not be thinking about — because that's not their job.
+      It's yours. <strong>Your job is to trace what descoping actually means before you agree to it.</strong>
+    </p>
+    <p>
+      This is where the detective work comes in. "If we cut X, what breaks downstream? Which customers
+      does that affect, and how? Is there a workflow they're counting on that we just quietly removed?
+      Does this become a CS escalation the week after launch?" The engineer can tell you what's hard to
+      build. Only you can connect that to what it means for the people using the product.
+    </p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">The Descoping Conversation — What It Actually Looks Like</div>
+    <div class="scenario-body">
+      <p><strong>Engineering comes to you:</strong> "We're 3 days behind and the bulk notification feature is the biggest remaining piece. Can we cut it from this release?"</p>
+      <p><strong>The wrong response:</strong> "Sure, we can add it in v2." <em>(This takes the technical framing at face value.)</em></p>
+      <p><strong>The detective response:</strong> "Before we decide — walk me through what cuts with it. Which users were expecting to use this at launch? Do we have any EAP customers who were shown this feature? What happens to their workflow if it's not there?"</p>
+      <p>That conversation might reveal the feature can wait. Or it might reveal that 3 enterprise accounts were demoed this feature by sales last week, and cutting it means an awkward call on launch day. <strong>You can't know which situation you're in until you ask.</strong></p>
+      <p>Then — and this is important — you own the decision. If the customer impact is low, you cut it and document why. If the impact is real, you go back to engineering and ask what it would take to keep just the core version. The descoping request opened a negotiation, not a rubber stamp.</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The Rule</span>
+    <p>Never agree to a scope change without understanding the customer impact first. Engineers are optimizing for the build. You're optimizing for the outcome. Those are different things — and in the moment of a deadline crunch, someone has to hold the customer thread. That's you.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m5">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m5">— / 3</span>
+    </div>
+
+    <div class="quiz-item" data-answer="C">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">Engineering estimates 8 weeks for a feature you expected to take 3. Your first move is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Escalate to your manager — the estimate needs to come down</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Accept the estimate and update the roadmap accordingly</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Ask what's driving the estimate — understand the complexity before deciding anything</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Challenge the estimate based on similar features you've seen built faster elsewhere</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Always understand before deciding. The 8-week estimate might be driven by one expensive component — and if you understand which one, you might find a way to descope it. Or the estimate might be completely reasonable and you need to update your plan. <strong>You can't make a good decision without understanding the drivers.</strong></p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="D">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">An engineer says a "simple button" will take 2 weeks. The most likely explanation is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>The engineer is padding the estimate to protect their schedule</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>The button involves complex animation logic</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>The engineer doesn't understand the PM's requirements</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>The backend data model or API needs to be updated to support the action the button triggers</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Frontend is usually fast. Backend is often where the real work lives. A button that triggers a new type of action often requires new API endpoints, database changes, or integration work. <strong>The "simple button" is almost never about the button.</strong></p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 03</span>
+      <p class="quiz-prompt-text">Engineering asks to cut a feature mid-sprint due to a delay. Your first response should be:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Agree — engineers know best what's realistic to ship on time</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Ask what cutting it means for customers before making any call — trace the downstream impact first</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Refuse — the scope was agreed on and shouldn't change mid-sprint</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Escalate to your manager to decide</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Engineers are telling you what's hard to build. <strong>You're the one who has to connect that to what it means for customers.</strong> Before agreeing to any scope cut, ask: which users does this affect? Were any customers expecting this? What breaks in their workflow? The cut might still be the right call — but you have to know what you're actually deciding before you decide it.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m5">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 06: INFLUENCE WITHOUT AUTHORITY
+══════════════════════════════════════════════════ -->
+<section class="module" id="m6">
+  <div class="module-header">
+    <span class="module-num">Module 06 — The Cross-Functional Reality</span>
+    <h2>Influence Without Authority</h2>
+    <p class="module-tagline">"No one reports to you. Everyone needs to care about what you care about."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Here's the hardest thing to internalize about the PM role: you are accountable for the product,
+      but you have direct authority over almost no one who builds it. Engineering doesn't report to
+      you. Design doesn't report to you. PMM, sales, CS — none of them report to you. But they all
+      need to be moving in the same direction at the same time.
+    </p>
+    <p>
+      This is not a design flaw. It's intentional. It forces you to lead by making the right things
+      obvious, not by directive. <strong>The PM who succeeds is the one who makes every stakeholder
+      feel like the decision they're being asked to support was partly their own.</strong>
+    </p>
+
+    <h3>The Stakeholder Map</h3>
+    <p>
+      Think of yourself at the center of a wheel. The spokes: Engineering, Design, PMM,
+      Sales, Customer Success, Legal/Compliance, and Executives. Each spoke has different information,
+      different incentives, and different definitions of success. Your job is to hold the center —
+      the shared definition of what you're building and why — while letting each spoke have their
+      domain expertise.
+    </p>
+
+    <h3>Making People Feel Un-surprised</h3>
+    <p>
+      The most underrated PM skill: proactive communication that prevents surprises.
+      If sales hears about a pricing change from a customer, you've failed them.
+      If CS is blindsided by a feature that changes a workflow they've been teaching,
+      you've created a crisis. The goal is that every stakeholder hears important news
+      from you, before it reaches them from somewhere else.
+    </p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Real Scenario — Cross-Functional Briefing</div>
+    <div class="scenario-body">
+      <p>You're launching a feature that changes how customers export data. Before launch:</p>
+      <p><strong>Sales needs to know:</strong> What can they now promise in demos? What changes in pricing?</p>
+      <p><strong>CS needs to know:</strong> What customer workflows will change? What questions will they get? What's the re-onboarding path for affected accounts?</p>
+      <p><strong>PMM needs to know:</strong> Launch timeline, key messages, who the design partner / EAP customers are for the announcement.</p>
+      <p><strong>Engineering needs to know:</strong> What's the rollout sequence? Who gets access first? What's the rollback plan if something breaks?</p>
+      <p>A PM who briefs all of these teams individually, before the launch, is doing the job. A PM who sends one Slack message the day of launch has created four separate fires.</p>
+    </div>
+  </div>
+
+  <div class="vocab-grid">
+    <div class="vocab-card">
+      <span class="vocab-term">The 1:1 Briefing</span>
+      <p class="vocab-def">A short, targeted conversation with one stakeholder to share context, get feedback, and align before a broader announcement. The best PMs do these constantly.</p>
+      <p class="vocab-use"><strong>Use it:</strong> "I want to walk you through where we are on this before the all-hands — I want your perspective before it's finalized."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">The Alignment Meeting</span>
+      <p class="vocab-def">Not a status update — a meeting where you get cross-functional agreement on a decision before it's made. Run these before major milestones, not after.</p>
+      <p class="vocab-use"><strong>Use it:</strong> "I want to get everyone in the same room before we commit to this direction — I need to know if there are dependencies I'm missing."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">The Written Decision Record</span>
+      <p class="vocab-def">A short document that captures a decision, the options considered, and the rationale. Creates shared memory across teams and reduces re-litigation of old decisions.</p>
+      <p class="vocab-use"><strong>Use it:</strong> "Let me document what we decided and why — so we have something to point to when this comes up again in six months."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Escalation vs. Recommendation</span>
+      <p class="vocab-def">Escalation: bringing a decision up the chain that you should have made yourself. Recommendation: bringing a decision up the chain that genuinely requires executive context or authority. Only do the second one.</p>
+      <p class="vocab-use"><strong>Use it:</strong> "I'm not escalating this — I want to make the call. I'm bringing it to you for a perspective I might not have."</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The Skill That Makes Everything Else Work</span>
+    <p>Influence without authority is fundamentally about <strong>being the person everyone trusts to hold the full picture</strong>. When stakeholders know you've thought about their concerns, surfaced the tradeoffs, and communicated early — they follow your lead, not because they have to, but because you've earned it.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m6">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m6">— / 1</span>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">A sales rep learns about a feature launch from a customer, not from you. This is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Acceptable — sales should be focused on selling, not internal product updates</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>A PM failure — stakeholders should never hear important news from outside before they hear it from you</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>A communications problem — you should have sent a company-wide Slack message</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>A sign the customer is too engaged with your product team</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>When a sales rep is surprised by their customer about your product, they're embarrassed in front of that customer — and they'll distrust you going forward. <strong>The golden rule of cross-functional communication: no surprises.</strong> Over-communicate early, not thoroughly late.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m6">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 07: GO-TO-MARKET
+══════════════════════════════════════════════════ -->
+<section class="module" id="m7">
+  <div class="module-header">
+    <span class="module-num">Module 07 — The Launch</span>
+    <h2>Go-to-Market</h2>
+    <p class="module-tagline">"A feature that ships with no GTM is a tree falling in a forest. It doesn't matter how well it was built."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Most new PMs think their job is done when the feature ships. The engineers have merged the code,
+      QA has signed off, the release is live. But if nobody knows about it, nobody uses it, and if
+      nobody uses it, you can't measure it, and if you can't measure it, you can't learn from it.
+      The feature might as well not exist.
+    </p>
+    <p>
+      Go-to-market is the plan for getting a feature from "shipped" to "used." As a PM, you own this
+      in collaboration with PMM (Product Marketing Manager). The split of responsibility varies by
+      company, but the PM who says "that's a PMM problem" is leaving a gap that will cost them.
+    </p>
+
+    <h3>The GTM Checklist</h3>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">What a PM Owns Before Launch</div>
+    <div class="scenario-body">
+      <p><strong>EAP / Pilot customers:</strong> Which accounts get early access? Who are the right design partners — engaged enough to give real feedback, credible enough to become reference customers?</p>
+      <p><strong>Sales enablement:</strong> Does sales know how to position this feature? Do they have a demo script? Do they understand which customer segments this is most relevant for?</p>
+      <p><strong>Testimonials and case studies:</strong> Start collecting these during the EAP, not after GA. A launch announcement with a customer quote is 10x more credible than one without.</p>
+      <p><strong>Customer education:</strong> Help center articles, in-app tooltips, onboarding flows. If customers can't discover and understand the feature, adoption will be low regardless of how good the feature is.</p>
+      <p><strong>Internal announcement:</strong> CS, support, and sales need to know before customers do. Brief them with: what it does, who it's for, common questions they'll get, and where to escalate edge cases.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>EAP vs. Pilot vs. GA</h3>
+    <p>
+      These terms get used interchangeably but they're different. An <strong>EAP</strong> (Early Access
+      Program) is usually externally-marketed — customers know they're getting early access and are
+      expected to provide feedback. A <strong>pilot</strong> is usually internal or with a single
+      customer for feasibility testing. <strong>GA</strong> (General Availability) is when everyone
+      can access it. Each stage should answer specific questions before you move to the next.
+    </p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Testimonial Trap</span>
+    <p>PMs often forget to collect testimonials during the EAP, then scramble for them at launch. <strong>The right time to ask an EAP customer for a quote is when they've just had a positive experience — not three weeks later when you're writing the launch announcement.</strong> Build testimonial collection into your EAP process, not your launch process.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m7">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m7">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="A">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">When should you brief Customer Success about an upcoming feature launch?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Before the feature launches — so they can prepare for customer questions and workflow changes</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>The day of launch — give them the most current information</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>After launch — once you know what questions customers are actually asking</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>PMM owns this — it's not a PM responsibility</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>CS needs time to update their playbooks, train their teams, and prepare for customer questions. <strong>Brief CS at least 1-2 weeks before launch</strong>, not the day of. A CS rep who's blindsided on a call with a customer is put in an impossible position.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="C">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">The primary purpose of an EAP is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>To reward your best customers with early access as a relationship gesture</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>To test engineering stability with a small group before scaling</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>To gather product feedback, validate real-world usage, and build reference customers and testimonials before GA</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>To give sales an exclusive they can use in competitive deals</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>EAP is a <strong>structured learning phase</strong>. You're getting real feedback from real users in a controlled environment, building reference customers, and collecting evidence that the feature works as intended before you put it in front of your full customer base.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m7">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 08: PRODUCT ANALYTICS & METRICS
+══════════════════════════════════════════════════ -->
+<section class="module" id="m8">
+  <div class="module-header">
+    <span class="module-num">Module 08 — Measurement</span>
+    <h2>Analytics & Metrics</h2>
+    <p class="module-tagline">"If you can't define what success looks like before you build, you can't know if you succeeded after."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      One of the most common PM mistakes: shipping a feature, then asking "how do we know if this
+      worked?" The answer to that question must be defined before you build, not after. If you don't
+      know what success looks like in advance, you'll rationalize any outcome as success.
+    </p>
+    <p>
+      Product analytics is not a data science job. As a PM, you need to know: what metrics matter,
+      how to define them clearly, how to make sure they're tracked, and how to read them honestly.
+    </p>
+
+    <h3>North Star vs. Supporting Metrics</h3>
+    <p>
+      Every product has a <strong>north star metric</strong> — the one number that best captures
+      whether customers are getting value. For Slack, it's messages sent. For Airbnb, it's nights
+      booked. For most B2B products, it's some form of active usage — weekly active users, features
+      used per session, or records processed.
+    </p>
+    <p>
+      Supporting metrics (also called input metrics) are the things you can actually influence that
+      move the north star. If your north star is weekly active users, supporting metrics might be:
+      activation rate (do new users complete setup?), feature adoption (do they use the core feature?),
+      and retention (do they come back week 2?).
+    </p>
+
+    <h3>Instrumentation: What You Own</h3>
+    <p>
+      Engineers build tracking into features. But they can only build what they've been told to build.
+      As a PM, you need to define: what events matter (user clicks Export, user completes onboarding
+      step 3, user shares a dashboard), what success looks like (50% of enterprise users export within
+      30 days of activation), and what you'll monitor for problems (error rates, time to complete key
+      flows, drop-off points).
+    </p>
+  </div>
+
+  <div class="vocab-grid">
+    <div class="vocab-card">
+      <span class="vocab-term">North Star Metric</span>
+      <p class="vocab-def">The single metric that captures the core value your product delivers. Directional — moves slowly. Everything else is in service of this.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Before we decide which of these features to prioritize, let's map them to the north star and see which one has the clearest line."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Leading vs. Lagging Indicator</span>
+      <p class="vocab-def">Leading: an early signal that predicts future outcomes (activation rate predicts retention). Lagging: a result that confirms what already happened (churn is a lagging indicator of problems).</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Churn is a lagging indicator — by the time we see it, we've already lost them. Let's figure out what the leading indicator is."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Click Events / Tracking Events</span>
+      <p class="vocab-def">The specific user actions that get logged so you can measure behavior. "User opened modal," "User exported CSV," "User completed onboarding step 4." These must be defined before engineering builds the feature.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "Can we spec out the tracking events we need before the build is finalized? I want to make sure we can measure what matters."</p>
+    </div>
+    <div class="vocab-card">
+      <span class="vocab-term">Funnel Analysis</span>
+      <p class="vocab-def">Tracking how users move through a sequence of steps, and where they drop off. Critical for onboarding, checkout flows, and any multi-step process.</p>
+      <p class="vocab-use"><strong>In a meeting:</strong> "The funnel data shows 60% of users drop off at step 3 of onboarding. That's where we need to focus — not the final step."</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">The Honest Reading</span>
+    <p>Metrics can be rationalized. If you defined success as "100 users try the feature in the first month" and 80 try it, did you succeed? The answer depends on what you actually expected. <strong>Write down your success threshold before launch. Then read the data honestly against that threshold — not against whatever the data turned out to be.</strong></p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m8">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m8">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="D">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">You ship a feature. 3 weeks later, your manager asks how it's performing. You say "we're still gathering data." This most likely means:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>You're being appropriately cautious with data interpretation</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>The feature hasn't had enough adoption to generate meaningful data yet</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>The analytics team is backlogged and hasn't built the dashboard yet</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>You didn't define success metrics or instrumentation before shipping — a PM accountability failure</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>"Still gathering data" after 3 weeks usually means <strong>there was no clear success metric defined upfront and no instrumentation built in</strong>. By now you should know whether the feature is being used, by whom, and how often. If you don't have that data, it's a PM miss — not a data team miss.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">Your north star metric is "weekly active users." Activation rate (% of new users who complete setup) is a:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Lagging indicator — it tells you what happened after the fact</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Leading indicator — users who don't activate won't become weekly actives</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>A vanity metric — it looks good but doesn't drive real outcomes</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>A north star metric in its own right for your team</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Activation is a <strong>leading indicator of retention</strong>. Users who never complete setup almost never become engaged long-term users. This makes activation rate one of the highest-leverage metrics to improve — improving it is one of the clearest paths to improving weekly active users.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m8">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 09: ROADMAPS & PRIORITIZATION
+══════════════════════════════════════════════════ -->
+<section class="module" id="m9">
+  <div class="module-header">
+    <span class="module-num">Module 09 — The Strategy Layer</span>
+    <h2>Roadmaps & Prioritization</h2>
+    <p class="module-tagline">"A roadmap is a hypothesis about what matters most — expected to change as you learn."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Every PM has more things they could build than time to build them. Prioritization is the skill
+      of deciding which problems matter most, in which order, given the resources and constraints you
+      have. It sounds simple. It's one of the hardest things to do well.
+    </p>
+    <p>
+      The hardest part isn't the framework — it's making the call when you have imperfect information,
+      competing stakeholder opinions, and real people who will be disappointed by whatever you cut.
+    </p>
+
+    <h3>Cross-Team Dependencies: What PMs Rarely Control</h3>
+    <p>
+      Most roadmap items depend on teams you don't manage. A new feature might require a platform
+      change that the infrastructure team owns. A GTM motion might require a sales enablement
+      investment that sales leadership needs to approve. An integration might require a partner's API
+      that isn't documented yet.
+    </p>
+    <p>
+      <strong>Mapping dependencies early is one of the highest-value things a PM can do.</strong>
+      A feature that looks like a 6-week build can turn into a 6-month project when you discover the
+      platform dependency on week 4. Surface these upstream. Ask "what does this depend on that we
+      don't control?" before you put it on the roadmap.
+    </p>
+
+    <h3>When to Descope</h3>
+    <p>
+      Descoping is not failure. Descoping is the discipline of asking: "What is the smallest
+      version of this that delivers the core value?" and having the courage to ship that instead
+      of waiting for the perfect version. The best PMs descope ruthlessly and early — when it's
+      a planning decision, not a crisis.
+    </p>
+
+    <h3>Communicating Priorities to Executives</h3>
+    <p>
+      Executives don't want a feature list. They want to understand: what problem are we solving,
+      why now, and what is the expected business impact. Frame roadmap items in terms of customer
+      outcomes and business results, not feature descriptions. "Adding bulk export" is a feature.
+      "Reducing enterprise CS escalations by 40% through closing the most common workflow gap" is a
+      strategic priority.
+    </p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col">
+      <span class="compare-tag bad">✗ Output-focused roadmap</span>
+      <div class="compare-quote bad">"Q1: Bulk export. Q2: Mobile app. Q3: SSO integration."</div>
+      <p>This tells stakeholders what you're building but not why. It invites feature requests ("can we also add X to Q1?") and makes it hard to have a strategic conversation about tradeoffs.</p>
+    </div>
+    <div class="compare-col">
+      <span class="compare-tag good">✓ Outcome-focused roadmap</span>
+      <div class="compare-quote good">"Q1: Close the enterprise workflow gap driving CS escalations. Q2: Enable mobile-first users in field sales. Q3: Remove SSO as a barrier for IT-governed accounts."</div>
+      <p>This tells stakeholders what problem you're solving and why it matters. Feature conversations flow naturally from the outcome — and stakeholders can engage meaningfully on priorities.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Dependencies Conversation</span>
+    <p>Before committing to anything on your roadmap, have one conversation with each team that your work depends on. Three questions: <strong>"Is this on your radar? What's your capacity in that timeframe? Are there constraints I should know about?"</strong> This one conversation can save you from putting something on a roadmap you can't actually deliver.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m9">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m9">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="C">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">Your sales team is pushing hard to add a feature in Q1 that engineering estimates at 10 weeks. Q1 is 12 weeks. You should:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Commit to it — 2 weeks of buffer is enough</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Reject it — you can't take a 10-week project in a 12-week quarter</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Explore whether a descoped version could deliver the core value in 6-7 weeks, protecting schedule buffer</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Escalate to your manager to arbitrate between product and sales priorities</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>A 10-week estimate in a 12-week quarter leaves almost no buffer for dependency delays, unexpected bugs, or any other work. The right move is to <strong>find the smallest version that satisfies the core sales need</strong>, or negotiate the timeline. "Yes to the full version in Q1" is almost certainly a recipe for a late Q1 delivery.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">An executive asks why Feature X isn't on the roadmap. The best response is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>"Engineering said it would take too long."</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>"We deprioritized it because Feature Y addresses a problem that's 3x more common and directly impacts enterprise retention. Happy to revisit if you think that tradeoff is wrong."</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>"It's on the backlog — we haven't gotten to it yet."</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>"Customers haven't asked for it."</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Executives need to understand the <strong>tradeoff reasoning</strong>, not just the outcome. "We chose Y over X because Y has 3x the impact on the metric we're optimizing for" is a strategic conversation. "We haven't gotten to it" is a backlog management conversation. Lead with the reasoning — then invite pushback on the tradeoff if they disagree.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m9">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     MODULE 10: STARTING YOUR PM CAREER
+══════════════════════════════════════════════════ -->
+<section class="module" id="m10">
+  <div class="module-header">
+    <span class="module-num">Module 10 — The Hot Takes</span>
+    <h2>Starting Your PM Career</h2>
+    <p class="module-tagline">"The conventional wisdom about breaking into PM is mostly wrong. Here's what actually works."</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      This is the module where the textbook version of career advice ends and real opinion begins.
+      These are views formed from real experience — things that are often the opposite of what
+      you'll read in a generic "how to break into PM" article.
+    </p>
+
+    <h3>Hot Take 1: Join an Established Company First</h3>
+    <p>
+      The standard startup advice ("join a startup to move fast and own more") is genuinely wrong
+      for first-time PMs. Here's why: you learn PM by watching other good PMs. At a startup with
+      no PM team, you're the PM — which means you're inventing the job from scratch with no feedback
+      loop, no models to learn from, and no peer community.
+    </p>
+    <p>
+      <strong>Join a company with a real PM organization.</strong> You want to be surrounded by PMs
+      who are better than you, who give you feedback on your PRDs, who you can shadow in tough
+      stakeholder situations. You can't learn this job in isolation.
+    </p>
+
+    <h3>Hot Take 2: Build Credibility with Engineers Fast</h3>
+    <p>
+      New PMs often try to prove themselves to executives. The people you actually need to prove
+      yourself to are engineers. If your engineering team trusts you — trusts that you've done the
+      discovery, written a clear PRD, thought through the tradeoffs, and will have their back when
+      scope creep hits — you will ship. If they don't trust you, nothing else matters.
+    </p>
+    <p>
+      Three things that build engineering trust quickly: <strong>show up to sprint planning prepared,
+      protect the team from scope creep during a sprint, and never change requirements on them without
+      a conversation first.</strong>
+    </p>
+
+    <h3>Hot Take 3: Learn to Speak Engineer</h3>
+    <p>
+      Not code. You don't need to code. But you need to understand enough to ask good questions.
+      Read about APIs (how software talks to other software), databases (how data is stored and
+      retrieved), and the difference between frontend and backend complexity. You need about 20 hours
+      of learning to go from "no technical context" to "asks useful questions in technical discussions."
+      That 20 hours will pay back 10x over your career.
+    </p>
+
+    <h3>Hot Take 4: Pick Your Battles on When to Push Back</h3>
+    <p>
+      New PMs often push back on everything (trying to demonstrate strategic thinking) or push back
+      on nothing (trying not to rock the boat). Both are wrong. The skill is knowing which decisions
+      are worth a fight: ones that will materially affect the customer experience or the team's ability
+      to deliver. Everything else, either align quickly or flag your concern once and let it go.
+    </p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">First 90 Days — What to Focus On</div>
+    <div class="scenario-body">
+      <p><strong>Days 1-30:</strong> Listen. Meet every stakeholder. Understand the product, the customers, the roadmap, and the organizational dynamics before you form opinions. You're building context, not demonstrating value yet.</p>
+      <p><strong>Days 31-60:</strong> Take ownership of something small. Write your first PRD. Run your first sprint planning. Get feedback. Your goal is to demonstrate you can execute the basics reliably before you try to change anything.</p>
+      <p><strong>Days 61-90:</strong> Start forming your own perspective on what the most important problems are. Bring your first prioritization recommendation to your manager. Show you're thinking at a level above feature delivery.</p>
+    </div>
+  </div>
+
+  <div class="pm-callout">
+    <span class="pm-callout-label">On Career Switching From Non-Tech</span>
+    <p>If you've come from consulting, finance, business strategy, or any non-technical business function — you already know how to synthesize complex information and communicate decisions across expertise gaps. That's the job. The technical fluency is learnable. The judgment you've built is not. <strong>Your background is a perspective most product teams don't have enough of.</strong></p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">The Real Career Unlock</span>
+    <p>The fastest path from "aspiring PM" to "credible PM" is a shipped product — something real that users use. <strong>Build something. It doesn't have to be at a company.</strong> A side project, a tool for your community, an analysis you published. Demonstrating that you can take an idea from problem to shipped product is worth more than 10 PM certificates. It's the only proof that actually matters.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-section" data-module-id="m10">
+    <div class="quiz-section-header">
+      <span class="quiz-section-label">Module Check</span>
+      <span class="quiz-score-display" id="score-m10">— / 2</span>
+    </div>
+
+    <div class="quiz-item" data-answer="B">
+      <span class="quiz-num">Question 01</span>
+      <p class="quiz-prompt-text">As a first-time PM, the most important group to build trust with quickly is:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>Executives — they control your performance review and promotion</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>Engineers — they determine whether things actually ship, and whether they ship well</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>Customers — they're the ultimate judge of your product decisions</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Sales — they control the revenue narrative around your features</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Executives, customers, and sales all matter — but <strong>engineering trust is what determines whether you can ship anything at all.</strong> A PM whose engineering team doesn't trust them will face slow delivery, poor sprint velocity, and misaligned builds. Trust here is foundational — everything else is downstream.</p>
+      </div>
+    </div>
+
+    <div class="quiz-item" data-answer="A">
+      <span class="quiz-num">Question 02</span>
+      <p class="quiz-prompt-text">A non-technical business background (consulting, finance, MBA, ops) entering PM is best framed as:</p>
+      <div class="quiz-options">
+        <div class="quiz-option" data-choice="A"><span class="opt-letter">A</span>An asset — those fields build synthesis, communication, and stakeholder navigation skills that are core to PM</div>
+        <div class="quiz-option" data-choice="B"><span class="opt-letter">B</span>A neutral factor — what matters is your passion for the product</div>
+        <div class="quiz-option" data-choice="C"><span class="opt-letter">C</span>A liability — you'll need to compensate by learning to code</div>
+        <div class="quiz-option" data-choice="D"><span class="opt-letter">D</span>Irrelevant — PM skills are learned on the job regardless of background</div>
+      </div>
+      <div class="quiz-reveal">
+        <span class="quiz-reveal-verdict"></span>
+        <p>Domain expertise from finance, law, or consulting translates directly into PM skills: structured thinking, stakeholder communication, working across expertise gaps, building arguments from evidence. <strong>These are not soft skills — they're the hardest parts of the PM job.</strong> Technical fluency is learnable. Your background is an advantage.</p>
+      </div>
+    </div>
+
+    <button class="module-complete-btn" data-module="m10">
+      <span class="btn-icon">○</span> Mark module complete
+    </button>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── PROGRESS BAR (scroll) ───────────────────────────
+(function() {
+  var bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', function() {
+    var scrolled = document.documentElement.scrollTop;
+    var total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var pct = total > 0 ? scrolled / total : 0;
+    bar.style.transform = 'scaleX(' + pct + ')';
+  }, { passive: true });
+})();
+
+// ── NAV ACTIVE STATE (IntersectionObserver) ─────────
+(function() {
+  var links = document.querySelectorAll('.nav-item a');
+  var currentActive = null;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        var next = document.querySelector('.nav-item a[data-module="' + id + '"]');
+        if (next && next !== currentActive) {
+          if (currentActive) currentActive.classList.remove('active');
+          next.classList.add('active');
+          currentActive = next;
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  document.querySelectorAll('section[id]').forEach(function(s) { observer.observe(s); });
+})();
+
+// ── QUIZ LOGIC ──────────────────────────────────────
+(function() {
+  var moduleScores = {};
+
+  // initialise score state for each section
+  document.querySelectorAll('.quiz-section').forEach(function(section) {
+    var moduleId = section.dataset.moduleId;
+    var items = section.querySelectorAll('.quiz-item');
+    moduleScores[moduleId] = { correct: 0, total: items.length, answered: 0 };
+  });
+
+  function applyAnswer(item, chosen) {
+    var moduleId = item.closest('.quiz-section').dataset.moduleId;
+    var correctAnswer = item.dataset.answer;
+    var options = item.querySelectorAll('.quiz-option');
+    var reveal = item.querySelector('.quiz-reveal');
+    var verdict = item.querySelector('.quiz-reveal-verdict');
+    var isCorrect = chosen === correctAnswer;
+
+    item.dataset.answered = 'true';
+    if (isCorrect) moduleScores[moduleId].correct++;
+    moduleScores[moduleId].answered++;
+
+    options.forEach(function(o) {
+      o.classList.add('answered');
+      if (o.dataset.choice === correctAnswer) o.classList.add('correct-answer');
+      else if (o.dataset.choice === chosen && !isCorrect) o.classList.add('wrong-answer');
+    });
+
+    if (reveal) {
+      reveal.classList.add('show');
+      if (verdict) {
+        verdict.textContent = isCorrect ? '✓ Correct.' : '✗ Not quite — see explanation:';
+        verdict.classList.remove('v-correct', 'v-wrong');
+        verdict.classList.add(isCorrect ? 'v-correct' : 'v-wrong');
+      }
+    }
+
+    var scoreEl = document.getElementById('score-' + moduleId);
+    if (scoreEl) scoreEl.textContent = moduleScores[moduleId].correct + ' / ' + moduleScores[moduleId].total;
+  }
+
+  document.querySelectorAll('.quiz-item').forEach(function(item) {
+    item.querySelectorAll('.quiz-option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        if (item.dataset.answered) return;
+        applyAnswer(item, opt.dataset.choice);
+        saveProgress();
+      });
+    });
+  });
+
+  // ── MODULE COMPLETE BUTTONS ──────────────────────
+  var allCompleteBtns = document.querySelectorAll('.module-complete-btn');
+
+  function setButtonState(btn, isDone) {
+    btn.classList.toggle('done', isDone);
+    var icon = btn.querySelector('.btn-icon');
+    if (icon) {
+      icon.textContent = isDone ? '✓' : '○';
+      icon.nextSibling.textContent = isDone ? ' Module complete' : ' Mark module complete';
+    }
+    var navLink = document.querySelector('.nav-item a[data-module="' + btn.dataset.module + '"]');
+    if (navLink) navLink.classList.toggle('completed', isDone);
+  }
+
+  function updateGlobalProgress() {
+    var completed = 0;
+    allCompleteBtns.forEach(function(b) { if (b.classList.contains('done')) completed++; });
+    var fill = document.getElementById('progress-fill');
+    var count = document.getElementById('progress-count');
+    var total = allCompleteBtns.length;
+    if (fill) fill.style.width = (total > 0 ? (completed / total) * 100 : 0) + '%';
+    if (count) count.textContent = completed + ' / ' + total + ' complete';
+  }
+
+  allCompleteBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var isDone = !btn.classList.contains('done');
+      setButtonState(btn, isDone);
+      updateGlobalProgress();
+      saveProgress();
+    });
+  });
+
+  // ── MOBILE NAV ───────────────────────────────────
+  var mobBtn = document.getElementById('mob-nav-btn');
+  var mobOverlay = document.getElementById('mob-overlay');
+  var sidebarEl = document.querySelector('.sidebar');
+  function openNav() {
+    sidebarEl.classList.add('open');
+    mobOverlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNav() {
+    sidebarEl.classList.remove('open');
+    mobOverlay.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+  if (mobBtn) mobBtn.addEventListener('click', openNav);
+  if (mobOverlay) mobOverlay.addEventListener('click', closeNav);
+  document.querySelectorAll('.nav-item a').forEach(function(link) {
+    link.addEventListener('click', closeNav);
+  });
+
+  // ── LOCALSTORAGE PERSISTENCE ─────────────────────
+  var STORAGE_KEY = 'pm-course-progress-v1';
+
+  function saveProgress() {
+    var data = {};
+    // module completion
+    allCompleteBtns.forEach(function(btn) {
+      data['done-' + btn.dataset.module] = btn.classList.contains('done');
+    });
+    // quiz answers — save the user's actual chosen answer
+    document.querySelectorAll('.quiz-item[data-answered]').forEach(function(item) {
+      var sectionId = item.closest('.quiz-section').dataset.moduleId;
+      var idx = Array.from(item.closest('.quiz-section').querySelectorAll('.quiz-item')).indexOf(item);
+      var wrongEl = item.querySelector('.quiz-option.wrong-answer');
+      var chosen = wrongEl
+        ? wrongEl.dataset.choice
+        : (item.querySelector('.quiz-option.correct-answer') || {}).dataset.choice;
+      if (chosen) data['quiz-' + sectionId + '-' + idx] = chosen;
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function loadProgress() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch(e) { return; }
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch(e) { return; }
+
+    // restore module completion
+    allCompleteBtns.forEach(function(btn) {
+      if (data['done-' + btn.dataset.module]) setButtonState(btn, true);
+    });
+
+    // restore quiz answers
+    document.querySelectorAll('.quiz-section').forEach(function(section) {
+      var sectionId = section.dataset.moduleId;
+      section.querySelectorAll('.quiz-item').forEach(function(item, idx) {
+        var chosen = data['quiz-' + sectionId + '-' + idx];
+        if (chosen) applyAnswer(item, chosen);
+      });
+    });
+
+    updateGlobalProgress();
+  }
+
+  loadProgress();
+  updateGlobalProgress();
+})();
+</script>
+</body>
+</html>
